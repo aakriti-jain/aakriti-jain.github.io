@@ -45,24 +45,37 @@
 
 <p class="lede">Low-power wide-area networks (LPWANs) such as LoRa let small sensors reach a gateway kilometers away on a tiny battery, or on no battery at all. They now support oil fields, pipelines, farms, and factories, but they were designed for best effort, with no promise about when, or whether, data arrives. My research gives these networks <b>guarantees on timeliness, reliability, and energy</b>.</p>
 
-<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper. My plans for the next five years follow in <a href="#next">Future Research Directions</a>.</p>
+<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper.</p>
 
-<nav class="theme-nav" aria-label="Research themes">
-  <span class="nav-label">Current research</span>
-  <a href="#theme-1">Real-time communication over LPWANs</a>
-  <a href="#theme-2">Wireless control for cyber-physical systems</a>
-  <a href="#theme-3">Energy-aware and battery-free IoT</a>
-  <a href="#theme-4">Coordinated access and cross-technology communication</a>
-</nav>
-<a class="future-jump" href="#next">Future research directions &darr;</a>
+<div class="overview">
+  <div class="ov-col ov-current">
+    <div class="ov-title">Current research</div>
+    <ol>
+      <li><a href="#theme-1">Real-time communication over LPWANs</a></li>
+      <li><a href="#theme-2">Wireless control for cyber-physical systems</a></li>
+      <li><a href="#theme-3">Energy-aware and battery-free IoT</a></li>
+      <li><a href="#theme-4">Coordinated access and cross-technology communication</a></li>
+    </ol>
+  </div>
+  <div class="ov-col ov-future">
+    <div class="ov-title"><a href="#next">Future directions</a></div>
+    <ul>
+      <li><a href="#p-lrfhss">Coordinated access for LR-FHSS networks</a></li>
+      <li><a href="#p-g6">Real-time 5G and 6G</a></li>
+      <li><a href="#p-satiot">Deadline-aware direct-to-satellite IoT</a></li>
+      <li><a href="#p-batteryfree">Battery-free IoT with guarantees</a></li>
+      <li><a href="#p-cloudlora">Stable cloud-native LPWANs</a></li>
+    </ul>
+  </div>
+</div>
 
 <h2 class="part-head" id="current"><span class="eyebrow">Published work</span>Current Research</h2>
 
 <div class="theme" id="theme-1">
 <div class="theme-title">Real-time communication over LPWANs</div>
 <p class="theme-lead">Industrial sensors must report on time, even when many of them talk at once.</p>
-<article class="paper-card">
-  <figure class="paper-fig"><img src="assets/research/burstmac.jpg" alt="Illustration: a fire triggers a burst of LoRa nodes that send in hashed time slots to a gateway" loading="lazy" width="1200" height="800"/></figure>
+<article class="paper-card" id="p-burstmac">
+  <figure class="paper-fig has-anim"><div class="fig-wrap"><img src="assets/research/burstmac.jpg" alt="Illustration: a fire triggers a burst of LoRa nodes that send in hashed time slots to a gateway" loading="lazy" width="1200" height="800"/><video class="anim" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/research/anim/burstmac.mp4" type="video/mp4"/></video><span class="anim-hint">&#9654; Animated</span></div></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10638153">Burst-MAC: A MAC Protocol for Handling Burst Traffic in LoRa Network</a></div>
     <div class="paper-authors"><b>Aakriti Jain</b>, Md Ashikul Haque, Abusayeed Saifullah, Haibo Zhang</div>
@@ -72,7 +85,7 @@
     <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10638153">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-rtpl">
   <figure class="paper-fig"><img src="assets/research/rtpl.jpg" alt="Illustration: pumpjacks with LoRa nodes using paired uplink and downlink channels and an EDF schedule" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10331454">Real-Time Communication over LoRa Networks</a></div>
@@ -83,7 +96,7 @@
     <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10331454">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-binpack">
   <figure class="paper-fig"><img src="assets/research/binpack.jpg" alt="Illustration: control loops packed as blocks into channel bins" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://saifullah.eng.wayne.edu/tecs24.pdf">RTPL: A Real-Time Communication Protocol for LoRa Network</a></div>
@@ -99,7 +112,7 @@
 <div class="theme" id="theme-2">
 <div class="theme-title">Wireless control for cyber-physical systems</div>
 <p class="theme-lead">Timely packets are not enough: the network and the controller have to be designed together.</p>
-<article class="paper-card">
+<article class="paper-card" id="p-control">
   <figure class="paper-fig"><img src="assets/research/control.jpg" alt="Illustration: industrial tanks whose control loops are closed over a LoRa gateway" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10539957">Control over Low-Power Wide-Area Networks</a></div>
@@ -110,7 +123,7 @@
     <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10539957">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-codesign">
   <figure class="paper-fig"><img src="assets/research/codesign.jpg" alt="Illustration: a disturbed plant signal sampled densely, and sparsely once stable" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://dl.acm.org/doi/pdf/10.1145/3785136">Real-Time Scheduling and Control Co-Design over LPWAN</a></div>
@@ -126,7 +139,7 @@
 <div class="theme" id="theme-3">
 <div class="theme-title">Energy-aware and battery-free IoT</div>
 <p class="theme-lead">When energy is scarce, deciding when to charge, transmit, or compute is the real scheduling problem.</p>
-<article class="paper-card">
+<article class="paper-card" id="p-supercap">
   <figure class="paper-fig"><img src="assets/research/supercap.jpg" alt="Illustration: a solar panel charging a supercapacitor that powers a LoRa node, with a charge and transmit timeline" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/dcoss2026.pdf">Co-Scheduling of Charging and Transmission in Supercapacitor Powered IoT</a></div>
@@ -137,8 +150,8 @@
     <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/dcoss2026.pdf">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
-  <figure class="paper-fig"><img src="assets/research/drone.jpg" alt="Illustration: a drone flies over farmland collecting data from groups of LoRa nodes" loading="lazy" width="1200" height="800"/></figure>
+<article class="paper-card" id="p-drone">
+  <figure class="paper-fig has-anim"><div class="fig-wrap"><img src="assets/research/drone.jpg" alt="Illustration: a drone flies over farmland collecting data from groups of LoRa nodes" loading="lazy" width="1200" height="800"/><video class="anim" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/research/anim/drone.mp4" type="video/mp4"/></video><span class="anim-hint">&#9654; Animated</span></div></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/rtas2026.pdf">Latency-Optimized Data Harvesting in LoRa Networks Using a Mobile Sink</a></div>
     <div class="paper-authors">Abusayeed Saifullah, Nasif Ahmed, <b>Aakriti Jain</b>, Md Yusuf Sarwar Uddin, Mohammad Ashiqur Rahman</div>
@@ -148,7 +161,7 @@
     <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/rtas2026.pdf">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-thermal">
   <figure class="paper-fig"><img src="assets/research/thermal.jpg" alt="Illustration: a task graph assigned to cores of a multicore chip coloured by temperature" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10844839">Work-In-Progress: Energy and Thermal-Aware Scheduling based on HMARL for OpenMP DAG Workloads</a></div>
@@ -164,8 +177,8 @@
 <div class="theme" id="theme-4">
 <div class="theme-title">Coordinated access and cross-technology communication</div>
 <p class="theme-lead">Reaching farther, toward satellites, without losing the ability to talk back.</p>
-<article class="paper-card">
-  <figure class="paper-fig"><img src="assets/research/ctc.jpg" alt="Illustration: a gateway sends LR-FHSS frequency hops that form a LoRa chirp for a distant node" loading="lazy" width="1200" height="800"/></figure>
+<article class="paper-card" id="p-ctc">
+  <figure class="paper-fig has-anim"><div class="fig-wrap"><img src="assets/research/ctc.jpg" alt="Illustration: a gateway sends LR-FHSS frequency hops that form a LoRa chirp for a distant node" loading="lazy" width="1200" height="800"/><video class="anim" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/research/anim/ctc.mp4" type="video/mp4"/></video><span class="anim-hint">&#9654; Animated</span></div></figure>
   <div class="paper-body">
     <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/sensys2026.pdf">Enabling Cross Technology Communication from LR-FHSS to LoRa</a></div>
     <div class="paper-authors">Md Ashikul Haque, <b>Aakriti Jain</b>, Venkata Prashant Modekurthy, Abusayeed Saifullah</div>
@@ -181,7 +194,7 @@
 <div class="future-head"><span class="eyebrow">Looking ahead</span><h2 id="future-title">Future Research Directions</h2></div>
 <p class="theme-lead">My goal is to build a research group that brings timing guarantees to next-generation wireless networks, from 5G and 6G cellular systems to satellite IoT and battery-free devices. These networks face the same challenge my doctoral work addressed, yet their timing is still governed by heuristics and judged by averages. I will turn that unpredictability into guarantees.</p>
 <div class="future-grid">
-<article class="paper-card featured">
+<article class="paper-card featured" id="p-lrfhss">
   <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Coordinated Access for LR-FHSS Networks <span class="chip status">Ongoing</span></div>
@@ -189,7 +202,7 @@
     <div class="chips"><span class="chip">LR-FHSS simulator</span><span class="chip">SDR gateway</span></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-g6">
   <figure class="paper-fig"><img src="assets/research/g6.jpg" alt="Illustration: a bus blocks a 5G/6G mmWave beam to a car, and a backup beam reflects off a building" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Real-Time 5G and 6G: Sensing and AI on a Deadline</div>
@@ -197,7 +210,7 @@
     <div class="chips"><span class="chip">integrated sensing and communication</span><span class="chip">schedulable AI in the radio</span></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-satiot">
   <figure class="paper-fig"><img src="assets/research/satiot.jpg" alt="Illustration: a low-Earth-orbit satellite passes over farmland with tracked livestock, with its pass window highlighted" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Deadline-Aware Direct-to-Satellite IoT</div>
@@ -205,7 +218,7 @@
     <div class="chips"><span class="chip">satellite passes as a periodic resource</span><span class="chip">joint GNSS and uplink scheduling</span></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-batteryfree">
   <figure class="paper-fig"><img src="assets/research/batteryfree.jpg" alt="Illustration: a reader beams energy to battery-free tags on hospital storeroom shelves" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Battery-Free IoT with Guarantees</div>
@@ -213,7 +226,7 @@
     <div class="chips"><span class="chip">Ambient IoT</span><span class="chip">joint charging and collection</span></div>
   </div>
 </article>
-<article class="paper-card">
+<article class="paper-card" id="p-cloudlora">
   <figure class="paper-fig"><img src="assets/research/cloudlora.jpg" alt="Illustration: smart meters across a city send data through gateways to cloud decoding servers" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Stable Cloud-Native LPWANs</div>
