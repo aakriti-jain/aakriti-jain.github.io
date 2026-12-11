@@ -381,3 +381,9 @@ li.award-feature{
 
 /* No scroll fade: content is always visible. */
 .reveal, .js-motion .reveal{ opacity: 1 !important; transform: none !important; }
+
+.overview{ display:none; }
+.jump{ font-size: 14px; color:#6b7782; margin: 14px 0 0; line-height: 1.9; }
+.jump a{ color:#3d4a55; text-decoration: none; border-bottom: 1px solid #cfd6dd; }
+.jump a:hover{ color:#b3470a; border-bottom-color:#b3470a; }
+.jump span{ margin: 0 8px; color:#b6c0c9; }
