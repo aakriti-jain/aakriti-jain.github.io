@@ -32,10 +32,17 @@
   var els = document.querySelectorAll('.paper-card, .future, .award-feature');
   if(!els.length) return;
   document.documentElement.classList.add('js-motion');
+  // Anything that starts on screen (or just below it) is shown at once, so the page never looks empty;
+  // only content further down fades in, and it starts doing so before it scrolls into view.
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  for(var i=0;i<els.length;i++){ els[i].classList.add('reveal'); io.observe(els[i]); }
+  }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
+  var fold = window.innerHeight * 1.25;
+  for(var i=0;i<els.length;i++){
+    var r = els[i].getBoundingClientRect();
+    if(r.top < fold){ continue; }
+    els[i].classList.add('reveal'); io.observe(els[i]);
+  }
 })();
 
 (function(){
