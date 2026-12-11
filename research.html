@@ -4,13 +4,13 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Research | Aakriti Jain</title>
-  <meta name="description" content="Research by Aakriti Jain on real-time, energy-efficient LPWANs for industrial IoT and cyber-physical systems."/>
+  <meta name="description" content="Research by Aakriti Jain: real-time, reliable, and energy-efficient low-power wide-area networks (LoRa, LR-FHSS) for industrial IoT, cyber-physical systems, and satellite and battery-free IoT, with an illustrated summary of each paper."/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://aakriti-jain.github.io/research.html"/>
   <meta property="og:url" content="https://aakriti-jain.github.io/research.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Aakriti Jain | Real-Time LPWAN and Wireless IoT Systems"/>
-  <meta property="og:description" content="Research by Aakriti Jain on real-time, energy-efficient LPWANs for industrial IoT and cyber-physical systems."/>
+  <meta property="og:description" content="Research by Aakriti Jain: real-time, reliable, and energy-efficient low-power wide-area networks (LoRa, LR-FHSS) for industrial IoT, cyber-physical systems, and satellite and battery-free IoT, with an illustrated summary of each paper."/>
   <meta name="twitter:card" content="summary"/>
   <meta property="og:image" content="https://aakriti-jain.github.io/assets/headshot.jpg"/>
   <meta name="author" content="Aakriti Jain"/>
@@ -43,37 +43,159 @@
 
 <div class="h3">Research</div>
 
-<p>My research asks how a low-power wireless network can deliver data on time, reliably, and within a tight energy budget when thousands of devices share one channel across several kilometers. Most of this work targets low-power wide-area networks (LPWANs), and LoRa in particular, which connect battery-powered and intermittently powered sensors to a gateway in industrial settings such as oil fields, smart grids, and remote process plants. Industrial wireless standards were built for short-range networks, and they do not carry over to this scale. I design protocols and scheduling methods that give LPWANs real-time behavior, and I validate them on real hardware.</p>
+<p class="lede">Low-power wide-area networks (LPWANs) such as LoRa let small sensors reach a gateway kilometers away on a tiny battery, or on no battery at all. They now support oil fields, pipelines, farms, and factories, but they were designed for best effort, with no promise about when, or whether, data arrives. My research gives these networks <b>guarantees on timeliness, reliability, and energy</b>.</p>
 
-<div class="h4">Real-Time Medium Access Control for LPWANs</div>
+<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper.</p>
 
-<p>LoRa networks were designed for sporadic, delay-tolerant traffic, so they offer no notion of a deadline. RTPL is a real-time communication protocol for LoRa that exploits the ability of a gateway to receive on several channels in parallel, which improves the fraction of packets that meet their deadlines (IoTDI &rsquo;22; ACM TECS &rsquo;24). An event in an industrial plant often triggers many devices to report at once, and the resulting burst of traffic collides and misses deadlines exactly when timely data matters most. Burst-MAC coordinates this bursty traffic to reduce collisions during time-critical events (RTSS &rsquo;24). Both protocols are evaluated in NS-3 and on physical testbeds.</p>
+<nav class="theme-nav" aria-label="Research themes">
+  <a href="#theme-1">Real-time communication over LPWANs</a>
+  <a href="#theme-2">Wireless control for cyber-physical systems</a>
+  <a href="#theme-3">Energy-aware and battery-free IoT</a>
+  <a href="#theme-4">Coordinated access and cross-technology communication</a>
+</nav>
 
-<div class="h4">Scheduling&ndash;Control Co-Design</div>
+<div class="theme" id="theme-1">
+<div class="theme-title">Real-time communication over LPWANs</div>
+<p class="theme-lead">Industrial sensors must report on time, even when many of them talk at once.</p>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/burstmac.jpg" alt="Illustration: a fire triggers a burst of LoRa nodes that send in hashed time slots to a gateway" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10638153">Burst-MAC: A MAC Protocol for Handling Burst Traffic in LoRa Network</a></div>
+    <div class="paper-authors"><b>Aakriti Jain</b>, Md Ashikul Haque, Abusayeed Saifullah, Haibo Zhang</div>
+    <div class="paper-venue"><b>IEEE RTSS 2024</b> &middot; first author </div>
+    <p class="paper-sum">LoRa networks stay quiet until an event, such as a forest fire, makes many sensors report at once, and random access collapses just when the data matters most. Burst-MAC keeps standard LoRaWAN under light traffic and switches to a coordinated burst mode: nodes form virtual groups by channel and spreading factor, and each node derives its own time slot with a hash function, so the gateway never has to broadcast a schedule.</p>
+    <div class="chips"><span class="chip award">&#127942; Michael E. Conrad Graduate Research Award (Runner-Up)</span><span class="chip">4.5&times; higher packet reception</span><span class="chip">up to 6&times; less energy</span><span class="chip">up to 2.5&times; lower latency</span></div>
+    <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10638153">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/rtpl.jpg" alt="Illustration: pumpjacks with LoRa nodes using paired uplink and downlink channels and an EDF schedule" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10331454">Real-Time Communication over LoRa Networks</a></div>
+    <div class="paper-authors">Sezana Fahmida, Venkata Prashant Modekurthy, Dali Ismail, <b>Aakriti Jain</b>, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>ACM/IEEE IoTDI 2022</b> </div>
+    <p class="paper-sum">Control loops in oil fields and plants need packets on time, but real-time protocols built for short-range networks such as WirelessHART do not fit LoRa. RTPL pairs uplink and downlink channels, splits the control loops across these pairs, and schedules each partition by earliest deadline first, using the gateway&rsquo;s ability to receive on many channels at once.</p>
+    <div class="chips"><span class="chip">75% better real-time performance on average</span><span class="chip">no loss in throughput or energy</span></div>
+    <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10331454">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/binpack.jpg" alt="Illustration: control loops packed as blocks into channel bins" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://saifullah.eng.wayne.edu/tecs24.pdf">RTPL: A Real-Time Communication Protocol for LoRa Network</a></div>
+    <div class="paper-authors">Sezana Fahmida*, <b>Aakriti Jain</b>*, Venkata Prashant Modekurthy*, Dali Ismail, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>ACM Transactions on Embedded Computing Systems (TECS), 2025</b> &middot; *co-first author </div>
+    <p class="paper-sum">The journal version adds a utilization-based schedulability test for RTPL&rsquo;s partitioned scheduling and compares five bin-packing strategies for assigning control loops to channels. It also handles clock-synchronization errors, retransmissions, and regional duty-cycle limits, so the protocol is ready for real deployments.</p>
+    <div class="chips"><span class="chip">schedulability test</span><span class="chip">5 partitioning heuristics compared</span></div>
+    <div class="paper-links"><a href="https://saifullah.eng.wayne.edu/tecs24.pdf">Paper (PDF)</a></div>
+  </div>
+</article>
+</div>
 
-<p>When an LPWAN carries the messages of a control loop, the network is part of that loop rather than a fixed delay. I co-design real-time scheduling and control for industrial CPS over LPWANs, combining schedulability analysis with adaptive sensor sampling so that control performance is optimized while every message still meets its deadline (ICCPS &rsquo;24; ACM TCPS &rsquo;26).</p>
+<div class="theme" id="theme-2">
+<div class="theme-title">Wireless control for cyber-physical systems</div>
+<p class="theme-lead">Timely packets are not enough: the network and the controller have to be designed together.</p>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/control.jpg" alt="Illustration: industrial tanks whose control loops are closed over a LoRa gateway" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://par.nsf.gov/servlets/purl/10539957">Control over Low-Power Wide-Area Networks</a></div>
+    <div class="paper-authors"><b>Aakriti Jain</b>*, Venkata Prashant Modekurthy*, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>ACM/IEEE ICCPS 2024</b> &middot; *co-first author </div>
+    <p class="paper-sum">Sampling sensors more often improves control but burns scarce LoRa airtime and energy. This is the first scheduling&ndash;control co-design framework for LPWANs: model predictive control adapts each loop&rsquo;s sampling period to its plant state, giving more airtime to disturbed loops, while a new schedulability condition, the first for LoRa networks, keeps every loop on time.</p>
+    <div class="chips"><span class="chip">at least 80% lower control cost</span><span class="chip">first schedulability condition for LoRa</span></div>
+    <div class="paper-links"><a href="https://par.nsf.gov/servlets/purl/10539957">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/codesign.jpg" alt="Illustration: a disturbed plant signal sampled densely, and sparsely once stable" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://dl.acm.org/doi/pdf/10.1145/3785136">Real-Time Scheduling and Control Co-Design over LPWAN</a></div>
+    <div class="paper-authors"><b>Aakriti Jain</b>*, Venkata Prashant Modekurthy*, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>ACM Transactions on Cyber-Physical Systems (TCPS), 2026</b> &middot; *co-first author </div>
+    <p class="paper-sum">The journal extension proves that choosing sampling periods from the plant state keeps every loop stable, gives schedulability proofs for RTPL and an uplink-EDF variant, and turns dynamic sampling into concrete algorithms.</p>
+    <div class="chips"><span class="chip">about 3&times; lower control cost with noisy plant models</span><span class="chip">stability proofs</span></div>
+    <div class="paper-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3785136">Paper (PDF)</a></div>
+  </div>
+</article>
+</div>
 
-<div class="h4">Energy-Aware Communication</div>
+<div class="theme" id="theme-3">
+<div class="theme-title">Energy-aware and battery-free IoT</div>
+<p class="theme-lead">When energy is scarce, deciding when to charge, transmit, or compute is the real scheduling problem.</p>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/supercap.jpg" alt="Illustration: a solar panel charging a supercapacitor that powers a LoRa node, with a charge and transmit timeline" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/dcoss2026.pdf">Co-Scheduling of Charging and Transmission in Supercapacitor Powered IoT</a></div>
+    <div class="paper-authors"><b>Aakriti Jain</b>, Venkata Prashant Modekurthy, Abusayeed Saifullah, Marco Brocanelli</div>
+    <div class="paper-venue"><b>IEEE DCOSS-IoT 2026</b> &middot; first author </div>
+    <p class="paper-sum">Battery-free sensors store harvested energy in a supercapacitor that often cannot charge and transmit at the same time, and waiting leaks charge and lets data go stale. This paper introduces the charging&ndash;transmission co-scheduling problem, solves it as a multi-objective integer linear program, and adds an LP relaxation and a lightweight online heuristic for tiny devices, tested on hardware and on networks of up to 500 nodes with real solar traces.</p>
+    <div class="chips"><span class="chip">10&ndash;25% higher throughput and utility</span><span class="chip">first study of this problem</span></div>
+    <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/dcoss2026.pdf">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/drone.jpg" alt="Illustration: a drone flies over farmland collecting data from groups of LoRa nodes" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/rtas2026.pdf">Latency-Optimized Data Harvesting in LoRa Networks Using a Mobile Sink</a></div>
+    <div class="paper-authors">Abusayeed Saifullah, Nasif Ahmed, <b>Aakriti Jain</b>, Md Yusuf Sarwar Uddin, Mohammad Ashiqur Rahman</div>
+    <div class="paper-venue"><b>IEEE RTAS 2026</b> </div>
+    <p class="paper-sum">A drone flies over remote LoRa deployments and collects data during brief contact windows. Grouping nodes by channel and spreading factor lets many upload at once. Optimal grouping is NP-hard, so the paper gives a 2-approximation algorithm: the first constant-factor latency bound for LoRa networks.</p>
+    <div class="chips"><span class="chip">up to 80% lower collection latency</span><span class="chip">30% less energy</span></div>
+    <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/rtas2026.pdf">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/thermal.jpg" alt="Illustration: a task graph assigned to cores of a multicore chip coloured by temperature" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10844839">Work-In-Progress: Energy and Thermal-Aware Scheduling based on HMARL for OpenMP DAG Workloads</a></div>
+    <div class="paper-authors">Mohammad Pivezhandi, <b>Aakriti Jain</b>, Abusayeed Saifullah, Ali Jannesari</div>
+    <div class="paper-venue"><b>IEEE RTSS 2024</b>, Brief Presentations </div>
+    <p class="paper-sum">A hierarchical multi-agent reinforcement-learning scheduler places OpenMP tasks on processor cores using temperature and profiling data, keeping multicore chips cool and energy-efficient.</p>
+    <div class="chips"><span class="chip">machine-learning-based scheduling</span></div>
+    <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10844839">Paper (PDF)</a></div>
+  </div>
+</article>
+</div>
 
-<p>Many IoT devices run on harvested energy stored in a supercapacitor, so they can transmit only when they hold enough charge. I developed methods that schedule charging and transmission together, using integer linear programming and online heuristics, so that such devices still communicate in a timely way (DCOSS-IoT &rsquo;26). For deployments where a gateway cannot reach every device, I also worked on latency-aware data harvesting with a mobile sink, with a 2-approximation guarantee on collection latency (RTAS &rsquo;26).</p>
+<div class="theme" id="theme-4">
+<div class="theme-title">Coordinated access and cross-technology communication</div>
+<p class="theme-lead">Reaching farther, toward satellites, without losing the ability to talk back.</p>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/ctc.jpg" alt="Illustration: a gateway sends LR-FHSS frequency hops that form a LoRa chirp for a distant node" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title"><a href="https://personal.utdallas.edu/~dal012580/papers/sensys2026.pdf">Enabling Cross Technology Communication from LR-FHSS to LoRa</a></div>
+    <div class="paper-authors">Md Ashikul Haque, <b>Aakriti Jain</b>, Venkata Prashant Modekurthy, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>ACM/IEEE SenSys 2026</b> </div>
+    <p class="paper-sum">LR-FHSS devices can reach a gateway, or a satellite, from tens of kilometers away, but the gateway cannot answer, because the devices only receive LoRa. This work repurposes the gateway&rsquo;s LR-FHSS transmitter: by choosing its hop sequence, it builds a staircase of hops that a reconstruction module turns into a standard LoRa chirp, with no change to the radio front end. It is the first cross-technology communication from LR-FHSS to LoRa.</p>
+    <div class="chips"><span class="chip">up to 79% better long-range reliability</span><span class="chip">end-to-end delivery from 79.0% to 94.6%</span></div>
+    <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/sensys2026.pdf">Paper (PDF)</a></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Coordinated Access for LR-FHSS Networks</div>
+    <div class="paper-authors"><b>Aakriti Jain</b>, Abusayeed Saifullah, Haibo Zhang</div>
+    <div class="paper-venue">Ongoing first-author work <span class="chip status">Ongoing</span></div>
+    <p class="paper-sum">LR-FHSS splits each packet into fragments that hop across randomly chosen subcarriers, so collisions grow without bound as networks get denser. This work replaces pure randomness with structured subcarrier grouping and joint frequency&ndash;time coordination, evaluated with a Python LR-FHSS network simulator and a GNU Radio gateway on a USRP B200, both built for this project.</p>
+    <div class="chips"><span class="chip">under review at IEEE PerCom 2027</span><span class="chip">under review at ACM/IEEE SenSys 2027</span></div>
+    
+  </div>
+</article>
+</div>
 
-<div class="h4">Cross-Technology and Direct-to-Satellite Communication</div>
-
-<p>Long Range Frequency Hopping Spread Spectrum (LR-FHSS) extends LoRa&rsquo;s reach to tens of kilometers and to satellites in low Earth orbit, but it does not interoperate with the commodity LoRa receivers already deployed. We built cross-technology communication from LR-FHSS to commercial LoRa receivers (SenSys &rsquo;26). Building on this, I am developing per-message delivery certificates and signature-bound frame recovery for direct-to-satellite LR-FHSS, implemented with GNU Radio and a USRP.</p>
-
-<div class="h4">Machine-Learning-Based Scheduling</div>
-
-<p>I have also contributed to hierarchical multi-agent reinforcement learning for energy- and thermal-aware scheduling of parallel OpenMP workloads on multicore platforms (RTSS &rsquo;24 Brief Presentations).</p>
-
-<div class="h4">Where this goes next</div>
-
-<p>Going forward, I aim to extend timeliness, reliability, and energy guarantees to direct-to-satellite IoT and to 5G/6G IoT, where devices beyond terrestrial coverage and massive numbers of connected machines raise the same questions at a larger scale.</p>
-
-<div class="h4">Evaluation</div>
-
-<p>I build and measure real systems. My experiments use software-defined radio (SDR) prototypes on USRP B200 with GNU Radio, commercial off-the-shelf (COTS) LoRa nodes and gateways, and multi-node testbeds. At scale I use NS-3 simulation, PyTorch for the learning components, and Gurobi for optimization.</p>
-
-<p class="muted">The papers behind each part are listed on the <a href="publications.html">publications page</a>.</p>
+<div class="theme" id="next">
+<div class="theme-title">Where this goes next</div>
+<p class="theme-lead">Next-generation networks face the same question, yet their timing is still governed by heuristics and judged by averages. I plan to turn that unpredictability into guarantees.</p>
+<ul class="next-list">
+  <li><b>Real-time 5G and 6G.</b> Sensing-aware links that switch beams before a blockage breaks a control loop, and AI models in the radio that provably run on time.</li>
+  <li><b>Direct-to-satellite IoT on a timetable.</b> Certified delivery deadlines across short satellite passes, scarce airtime, and GNSS fixes.</li>
+  <li><b>Battery-free IoT with guarantees.</b> Readers that schedule charging and data collection so every sensor reports before its deadline.</li>
+  <li><b>Stable cloud-native LPWANs.</b> Deadline-aware decoding and acknowledgments so city-scale networks do not collapse under bursts.</li>
+</ul>
+<p class="muted">More detail is in my <a href="assets/research_statement.pdf">research statement</a>, and every paper is on the <a href="publications.html">publications page</a>.</p>
+<p class="muted small">Illustrations are conceptual renderings of each paper&rsquo;s idea, not figures from the papers.</p>
+</div>
 
 </section>
 

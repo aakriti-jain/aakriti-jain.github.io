@@ -246,3 +246,42 @@ li.award-feature{
 
 .t-bullets{ margin: 4px 0 0 18px; }
 .t-bullets li{ margin: 3px 0; color:#222; }
+
+/* Job-market banner links */
+.job-docs{ margin-top: 6px; font-size: 15px; }
+.job-docs a{ color:#7a3d00; text-decoration: underline; }
+.job-docs a:hover{ color: var(--utd-orange); }
+.job-docs span{ margin: 0 6px; color:#c48a55; }
+
+/* Home intro */
+.lede{ font-size: 18px; line-height: 1.6; color:#1b2733; }
+.small{ font-size: 13px; }
+.interests{ display:flex; flex-wrap:wrap; gap:8px; margin: 4px 0 6px; }
+.interests span{ font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background:#f1f5f9; border:1px solid #dbe3ea; color:#24323f; }
+.highlights li{ margin: 9px 0; }
+
+/* Research page */
+.theme-nav{ display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 6px; }
+.theme-nav a{ font-size: 14px; text-decoration:none; color:#24323f; padding: 6px 12px; border:1px solid #dbe3ea; border-radius: 999px; background:#f7f9fb; }
+.theme-nav a:hover{ border-color: var(--utd-orange); color:#7a3d00; }
+.theme{ margin-top: 30px; scroll-margin-top: 16px; }
+.theme-title{ font-size: 20px; font-weight: 700; color: var(--title-red); }
+.theme-lead{ margin: 4px 0 12px; color:#444; }
+.paper-card{ display:grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); border:1px solid #dfe5eb; border-radius: 12px; overflow:hidden; background:#fff; margin: 16px 0; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.paper-fig{ margin:0; background: linear-gradient(#f7f9fc, #e3e9f0); display:flex; align-items:center; }
+.paper-fig img{ width:100%; height:auto; display:block; }
+.paper-body{ padding: 16px 20px 18px; background:#f6f8fa; }
+.paper-title{ font-weight: 700; font-size: 17px; line-height: 1.35; }
+.paper-title a{ color:#111; }
+.paper-authors{ font-size: 14px; color:#333; margin-top: 6px; }
+.paper-venue{ font-size: 14px; color:#333; margin-top: 2px; }
+.paper-sum{ font-size: 15px; margin: 10px 0 12px; color:#222; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{ font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background:#fff; border:1px solid #d3dbe3; color:#1f2a33; }
+.chip.award{ background:#fff7ef; border-color: var(--utd-orange); color:#7a3d00; }
+.chip.status{ background:#eef6ff; border-color:#a9c6ea; color:#1e4f8a; margin-left: 4px; }
+.paper-links{ margin-top: 10px; font-size: 14px; }
+.next-list li{ margin: 9px 0; }
+@media (max-width: 760px){
+  .paper-card{ grid-template-columns: 1fr; }
+}
