@@ -25,25 +25,7 @@
   }
 })();
 
-(function(){
-  // Fade cards in as they scroll into view (skipped for reduced-motion users and old browsers).
-  if(!('IntersectionObserver' in window)) return;
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = document.querySelectorAll('.paper-card, .future, .award-feature');
-  if(!els.length) return;
-  document.documentElement.classList.add('js-motion');
-  // Anything that starts on screen (or just below it) is shown at once, so the page never looks empty;
-  // only content further down fades in, and it starts doing so before it scrolls into view.
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
-  var fold = window.innerHeight * 1.25;
-  for(var i=0;i<els.length;i++){
-    var r = els[i].getBoundingClientRect();
-    if(r.top < fold){ continue; }
-    els[i].classList.add('reveal'); io.observe(els[i]);
-  }
-})();
+// (Scroll fade-in removed so content is always visible.)
 
 (function(){
   // Short silent loops on a few research figures: play on hover (desktop), or while in view (touch screens).

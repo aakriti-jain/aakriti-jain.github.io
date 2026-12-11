@@ -378,3 +378,6 @@ li.award-feature{
   .overview{ grid-template-columns: 1fr; }
   .ov-future{ border-left: 0; border-top: 1px solid #e3e8ee; }
 }
+
+/* No scroll fade: content is always visible. */
+.reveal, .js-motion .reveal{ opacity: 1 !important; transform: none !important; }
