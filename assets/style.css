@@ -291,7 +291,7 @@ li.award-feature{
 .future-jump{ display:inline-block; margin: 8px 0 4px; padding: 8px 16px; border-radius: 999px; background: var(--utd-orange); color:#fff; font-weight: 700; font-size: 15px; text-decoration: none; }
 .future-jump:hover{ background:#c96400; color:#fff; }
 .eyebrow{ display:block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--utd-orange); margin-bottom: 2px; }
-.part-head{ margin-top: 34px; padding-bottom: 8px; border-bottom: 2px solid #e3e8ee; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; color:#1b2733; }
+.part-head{ margin: 34px 0 0; line-height: 1.2; padding-bottom: 8px; border-bottom: 2px solid #e3e8ee; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; color:#1b2733; }
 .future{ margin: 48px 0 16px; padding: 28px 28px 22px; border-radius: 16px; background: linear-gradient(180deg, #fff6ec 0%, #fffaf5 100%); border: 1px solid #f1d6b8; border-top: 6px solid var(--utd-orange); scroll-margin-top: 16px; }
 .future-head h2{ margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 28px; color:#1b2733; }
 .future .theme-lead{ font-size: 16px; color:#3a2a1a; margin: 8px 0 18px; }
