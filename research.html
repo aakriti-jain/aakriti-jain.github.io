@@ -45,15 +45,18 @@
 
 <p class="lede">Low-power wide-area networks (LPWANs) such as LoRa let small sensors reach a gateway kilometers away on a tiny battery, or on no battery at all. They now support oil fields, pipelines, farms, and factories, but they were designed for best effort, with no promise about when, or whether, data arrives. My research gives these networks <b>guarantees on timeliness, reliability, and energy</b>.</p>
 
-<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper, followed by where I plan to take this work next.</p>
+<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper. My plans for the next five years follow in <a href="#next">Future Research Directions</a>.</p>
 
 <nav class="theme-nav" aria-label="Research themes">
+  <span class="nav-label">Current research</span>
   <a href="#theme-1">Real-time communication over LPWANs</a>
   <a href="#theme-2">Wireless control for cyber-physical systems</a>
   <a href="#theme-3">Energy-aware and battery-free IoT</a>
   <a href="#theme-4">Coordinated access and cross-technology communication</a>
-  <a href="#next">Where this goes next</a>
 </nav>
+<a class="future-jump" href="#next">Future research directions &darr;</a>
+
+<div class="part-head" id="current"><span class="eyebrow">Published work</span>Current Research</div>
 
 <div class="theme" id="theme-1">
 <div class="theme-title">Real-time communication over LPWANs</div>
@@ -174,10 +177,11 @@
 </article>
 </div>
 
-<div class="theme" id="next">
-<div class="theme-title">Where this goes next</div>
+<section class="future" id="next" aria-labelledby="future-title">
+<div class="future-head"><span class="eyebrow">Looking ahead</span><h2 id="future-title">Future Research Directions</h2></div>
 <p class="theme-lead">My goal is to build a research group that brings timing guarantees to next-generation wireless networks, from 5G and 6G cellular systems to satellite IoT and battery-free devices. These networks face the same challenge my doctoral work addressed, yet their timing is still governed by heuristics and judged by averages. I will turn that unpredictability into guarantees.</p>
-<article class="paper-card">
+<div class="future-grid">
+<article class="paper-card featured">
   <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
     <div class="paper-title">Coordinated Access for LR-FHSS Networks <span class="chip status">Ongoing</span></div>
@@ -217,10 +221,10 @@
     <div class="chips"><span class="chip">deadline-aware decoding</span><span class="chip">stability bounds</span></div>
   </div>
 </article>
-<p><b>Human-centered connectivity.</b> I also plan to work with colleagues in human&ndash;computer interaction on how network delays and losses shape trust and decision-making in human-in-the-loop systems, and how communicating a system&rsquo;s guarantees can help people make better-informed decisions.</p>
-<p class="muted">More detail is in my <a href="assets/research_statement.pdf">research statement</a>.</p>
-<p class="muted small">Illustrations are conceptual renderings, not figures from the papers.</p>
 </div>
+<p class="muted">More detail is in my <a href="assets/research_statement.pdf">research statement</a>.</p>
+</section>
+<p class="muted small">Illustrations are conceptual renderings, not figures from the papers.</p>
 
 </section>
 

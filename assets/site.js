@@ -24,3 +24,16 @@
     }
   }
 })();
+
+(function(){
+  // Fade cards in as they scroll into view (skipped for reduced-motion users and old browsers).
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.paper-card, .future, .award-feature');
+  if(!els.length) return;
+  document.documentElement.classList.add('js-motion');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  for(var i=0;i<els.length;i++){ els[i].classList.add('reveal'); io.observe(els[i]); }
+})();
