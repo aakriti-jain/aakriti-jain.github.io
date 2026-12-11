@@ -303,10 +303,10 @@ li.award-feature{
 @media (max-width: 760px){ .future{ padding: 20px 14px; } .future-grid{ grid-template-columns: 1fr; } .part-head, .future-head h2{ font-size: 24px; } }
 
 /* Subtle motion: cards rise in on scroll, lift on hover. Off for reduced-motion users. */
-.paper-card{ transition: transform .25s ease, box-shadow .25s ease; }
+.paper-card{ transition: box-shadow .25s ease; }
 .paper-fig{ overflow: hidden; }
 .paper-fig img{ transition: transform .6s ease; }
-.paper-card:hover{ transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,24,40,.10); }
+.paper-card:hover{ box-shadow: 0 10px 24px rgba(16,24,40,.12); }
 .paper-card:hover .paper-fig img{ transform: scale(1.035); }
 .js-motion .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .js-motion .reveal.in{ opacity: 1; transform: none; }
