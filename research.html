@@ -45,13 +45,14 @@
 
 <p class="lede">Low-power wide-area networks (LPWANs) such as LoRa let small sensors reach a gateway kilometers away on a tiny battery, or on no battery at all. They now support oil fields, pipelines, farms, and factories, but they were designed for best effort, with no promise about when, or whether, data arrives. My research gives these networks <b>guarantees on timeliness, reliability, and energy</b>.</p>
 
-<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper.</p>
+<p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper, followed by where I plan to take this work next.</p>
 
 <nav class="theme-nav" aria-label="Research themes">
   <a href="#theme-1">Real-time communication over LPWANs</a>
   <a href="#theme-2">Wireless control for cyber-physical systems</a>
   <a href="#theme-3">Energy-aware and battery-free IoT</a>
   <a href="#theme-4">Coordinated access and cross-technology communication</a>
+  <a href="#next">Where this goes next</a>
 </nav>
 
 <div class="theme" id="theme-1">
@@ -171,30 +172,54 @@
     <div class="paper-links"><a href="https://personal.utdallas.edu/~dal012580/papers/sensys2026.pdf">Paper (PDF)</a></div>
   </div>
 </article>
-<article class="paper-card">
-  <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
-  <div class="paper-body">
-    <div class="paper-title">Coordinated Access for LR-FHSS Networks</div>
-    <div class="paper-authors"><b>Aakriti Jain</b>, Abusayeed Saifullah, Haibo Zhang</div>
-    <div class="paper-venue">Ongoing first-author work <span class="chip status">Ongoing</span></div>
-    <p class="paper-sum">LR-FHSS splits each packet into fragments that hop across randomly chosen subcarriers, so collisions grow without bound as networks get denser. This work replaces pure randomness with structured subcarrier grouping and joint frequency&ndash;time coordination, evaluated with a Python LR-FHSS network simulator and a GNU Radio gateway on a USRP B200, both built for this project.</p>
-    <div class="chips"><span class="chip">under review at IEEE PerCom 2027</span><span class="chip">under review at ACM/IEEE SenSys 2027</span></div>
-    
-  </div>
-</article>
 </div>
 
 <div class="theme" id="next">
 <div class="theme-title">Where this goes next</div>
-<p class="theme-lead">Next-generation networks face the same question, yet their timing is still governed by heuristics and judged by averages. I plan to turn that unpredictability into guarantees.</p>
-<ul class="next-list">
-  <li><b>Real-time 5G and 6G.</b> Sensing-aware links that switch beams before a blockage breaks a control loop, and AI models in the radio that provably run on time.</li>
-  <li><b>Direct-to-satellite IoT on a timetable.</b> Certified delivery deadlines across short satellite passes, scarce airtime, and GNSS fixes.</li>
-  <li><b>Battery-free IoT with guarantees.</b> Readers that schedule charging and data collection so every sensor reports before its deadline.</li>
-  <li><b>Stable cloud-native LPWANs.</b> Deadline-aware decoding and acknowledgments so city-scale networks do not collapse under bursts.</li>
-</ul>
-<p class="muted">More detail is in my <a href="assets/research_statement.pdf">research statement</a>, and every paper is on the <a href="publications.html">publications page</a>.</p>
-<p class="muted small">Illustrations are conceptual renderings of each paper&rsquo;s idea, not figures from the papers.</p>
+<p class="theme-lead">My goal is to build a research group that brings timing guarantees to next-generation wireless networks, from 5G and 6G cellular systems to satellite IoT and battery-free devices. These networks face the same challenge my doctoral work addressed, yet their timing is still governed by heuristics and judged by averages. I will turn that unpredictability into guarantees.</p>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Coordinated Access for LR-FHSS Networks <span class="chip status">Ongoing</span></div>
+    <p class="paper-sum">LR-FHSS, the LoRa physical layer built for direct-to-satellite links, splits each packet into fragments that hop across randomly chosen subcarriers. As networks grow denser, fragment collisions grow with no bound on packet loss. My ongoing first-author work replaces pure randomness with structured subcarrier grouping and joint frequency&ndash;time coordination. To evaluate it, I built a Python LR-FHSS network simulator and a GNU Radio gateway on a USRP B200.</p>
+    <div class="chips"><span class="chip">LR-FHSS simulator</span><span class="chip">SDR gateway</span></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/g6.jpg" alt="Illustration: a bus blocks a 5G/6G mmWave beam to a car, and a backup beam reflects off a building" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Real-Time 5G and 6G: Sensing and AI on a Deadline</div>
+    <p class="paper-sum">6G targets latencies of 0.1&ndash;1 ms, yet a pedestrian can weaken a millimeter-wave link by 11.5&ndash;15.8 dB for hundreds of milliseconds, and today&rsquo;s 5G procedures react only after the beam fails. I will use integrated sensing and communication to protect links before they break: derive blockage deadlines from obstacle motion and link geometry, then design a deadline-driven, sensing-aware MAC that detects the threat, verifies a backup path, and switches beams in time. As phones and base stations begin running AI models for beam and channel prediction, I will also develop schedulability tests so these models keep their predictions fresh alongside communication tasks.</p>
+    <div class="chips"><span class="chip">integrated sensing and communication</span><span class="chip">schedulable AI in the radio</span></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/satiot.jpg" alt="Illustration: a low-Earth-orbit satellite passes over farmland with tracked livestock, with its pass window highlighted" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Deadline-Aware Direct-to-Satellite IoT</div>
+    <p class="paper-sum">Remote trackers on livestock, wildlife, and shipments may depend entirely on low-Earth-orbit satellites that are visible for only minutes per pass, and each uplink needs a fresh GNSS fix that can cost about a third of the device&rsquo;s energy. Satellite visibility and timing are predictable from orbital data, yet today&rsquo;s protocols give no deadline guarantees. I will model satellite passes as a periodic resource, assign LR-FHSS hopping sequences and time offsets to bound collisions, and schedule GNSS fixes and uplinks jointly so reports arrive on time while the battery lasts.</p>
+    <div class="chips"><span class="chip">satellite passes as a periodic resource</span><span class="chip">joint GNSS and uplink scheduling</span></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/batteryfree.jpg" alt="Illustration: a reader beams energy to battery-free tags on hospital storeroom shelves" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Battery-Free IoT with Guarantees</div>
+    <p class="paper-sum">Picture a hospital storeroom where hundreds of battery-free sensors watch medicine temperatures. Cellular standards now support such Ambient IoT devices, which answer only after a reader has charged them, so querying too early means a missed reading. Existing methods speed up collection on average but cannot promise every sensor a deadline. I will schedule charging and data collection together, estimating charging times from signal strength and grouping sensors with similar deadlines, with a provable bound for choosing reader beams.</p>
+    <div class="chips"><span class="chip">Ambient IoT</span><span class="chip">joint charging and collection</span></div>
+  </div>
+</article>
+<article class="paper-card">
+  <figure class="paper-fig"><img src="assets/research/cloudlora.jpg" alt="Illustration: smart meters across a city send data through gateways to cloud decoding servers" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Stable Cloud-Native LPWANs</div>
+    <p class="paper-sum">City-scale LoRa networks increasingly decode packets on shared cloud servers. A meter that does not get an acknowledgment within about a second transmits again, so during a burst, late acknowledgments trigger retries that collide with new packets and overload the servers further, and adding servers cannot react fast enough. I will prevent this collapse with deadline-aware decoding and acknowledgment scheduling and with admission control that keeps traffic at provably sustainable levels, so utilities can provision computing for city-wide deployments.</p>
+    <div class="chips"><span class="chip">deadline-aware decoding</span><span class="chip">stability bounds</span></div>
+  </div>
+</article>
+<p><b>Human-centered connectivity.</b> I also plan to work with colleagues in human&ndash;computer interaction on how network delays and losses shape trust and decision-making in human-in-the-loop systems, and how communicating a system&rsquo;s guarantees can help people make better-informed decisions.</p>
+<p class="muted">More detail is in my <a href="assets/research_statement.pdf">research statement</a>.</p>
+<p class="muted small">Illustrations are conceptual renderings, not figures from the papers.</p>
 </div>
 
 </section>
