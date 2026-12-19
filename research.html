@@ -47,7 +47,7 @@
 
 <p>I combine theoretical analysis and provable bounds with validation on software-defined radios (USRP B200 with GNU Radio), commercial LoRa devices, and large-scale NS-3 simulation. Each project below has an illustration of its core idea, a short summary, and a link to the paper.</p>
 
-<p class="jump">Jump to: <a href="#theme-1">Real-time communication</a><span>&middot;</span><a href="#theme-2">Wireless control</a><span>&middot;</span><a href="#theme-3">Energy-aware IoT</a><span>&middot;</span><a href="#theme-4">Cross-technology communication</a><span>&middot;</span><a href="#next">Future directions</a></p>
+<p class="jump">Jump to: <a href="#theme-1">Real-time communication</a><span>&middot;</span><a href="#theme-2">Wireless control</a><span>&middot;</span><a href="#theme-3">Energy-aware IoT</a><span>&middot;</span><a href="#theme-4">Coordinated access</a><span>&middot;</span><a href="#next">Future directions</a></p>
 
 <h2 class="part-head" id="current"><span class="eyebrow">Published work</span>Current Research</h2>
 
@@ -156,7 +156,17 @@
 
 <div class="theme" id="theme-4">
 <div class="theme-title">Coordinated access and cross-technology communication</div>
-<p class="theme-lead">Reaching farther, toward satellites, without losing the ability to talk back.</p>
+<p class="theme-lead">Reaching farther, toward satellites, without collisions and without losing the ability to talk back.</p>
+<article class="paper-card" id="p-lrfhss">
+  <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated subcarrier pattern" loading="lazy" width="1200" height="800"/></figure>
+  <div class="paper-body">
+    <div class="paper-title">Beyond Random Access: Structured Subcarrier Grouping for LR-FHSS</div>
+    <div class="paper-authors"><b>Aakriti Jain</b>, Haibo Zhang, Abusayeed Saifullah</div>
+    <div class="paper-venue"><b>IEEE PerCom 2027</b> &middot; first author</div>
+    <p class="paper-sum">LR-FHSS makes ultra-long-range and direct-to-satellite links possible, but its ALOHA-style access and random subcarrier choices cause packet collisions and header losses in dense networks, especially when traffic is uneven. This paper replaces random choice with a structured plan: subcarriers are grouped and assigned to nodes deterministically so that reuse, and therefore collisions, stays low. The assignment is formulated as an integer program, solved near-optimally by a polynomial-time heuristic, and backed by analytical bounds on subcarrier overlap and reliability guarantees. It runs on commodity LR-FHSS hardware with no physical-layer changes.</p>
+    <div class="chips"><span class="chip">61.6% packet reception rate</span><span class="chip">42.7% under uneven traffic, where baselines collapse to near zero</span><span class="chip">up to 6.2&times; higher goodput</span></div>
+  </div>
+</article>
 <article class="paper-card" id="p-ctc">
   <figure class="paper-fig has-anim"><div class="fig-wrap"><img src="assets/research/ctc.jpg" alt="Illustration: a gateway sends LR-FHSS frequency hops that form a LoRa chirp for a distant node" loading="lazy" width="1200" height="800"/><video class="anim" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/research/anim/ctc.mp4" type="video/mp4"/></video><span class="anim-hint">&#9654; Animated</span></div></figure>
   <div class="paper-body">
@@ -174,14 +184,6 @@
 <div class="future-head"><span class="eyebrow">Looking ahead</span><h2 id="future-title">Future Research Directions</h2></div>
 <p class="theme-lead">My goal is to build a research group that brings timing guarantees to next-generation wireless networks, from 5G and 6G cellular systems to satellite IoT and battery-free devices. These networks face the same challenge my doctoral work addressed, yet their timing is still governed by heuristics and judged by averages. I will turn that unpredictability into guarantees.</p>
 <div class="future-grid">
-<article class="paper-card featured" id="p-lrfhss">
-  <figure class="paper-fig"><img src="assets/research/lrfhss.jpg" alt="Illustration: a satellite gateway above LR-FHSS nodes whose fragments follow a coordinated pattern" loading="lazy" width="1200" height="800"/></figure>
-  <div class="paper-body">
-    <div class="paper-title">Coordinated Access for LR-FHSS Networks <span class="chip status">Ongoing</span></div>
-    <p class="paper-sum">LR-FHSS, the LoRa physical layer built for direct-to-satellite links, splits each packet into fragments that hop across randomly chosen subcarriers. As networks grow denser, fragment collisions grow with no bound on packet loss. My ongoing first-author work replaces pure randomness with structured subcarrier grouping and joint frequency&ndash;time coordination. To evaluate it, I built a Python LR-FHSS network simulator and a GNU Radio gateway on a USRP B200.</p>
-    <div class="chips"><span class="chip">LR-FHSS simulator</span><span class="chip">SDR gateway</span></div>
-  </div>
-</article>
 <article class="paper-card" id="p-g6">
   <figure class="paper-fig"><img src="assets/research/g6.jpg" alt="Illustration: a bus blocks a 5G/6G mmWave beam to a car, and a backup beam reflects off a building" loading="lazy" width="1200" height="800"/></figure>
   <div class="paper-body">
